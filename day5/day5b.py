@@ -49,8 +49,6 @@ def bksp(x):
     r = str(x)[:-1]
     return int(r) if r != "" else 0
 
-
-# Apply one button press
 def run_button(current, cmd):
 
     token = cmd.strip("[]")
@@ -73,20 +71,16 @@ def run_button(current, cmd):
 
     else:
         result = append(current, token)
-
-    # A value above 9999 means the button has no effect.
     if result > 9999:
         return current
 
     return result
 
 
-# Read buttons from input
 with open("input.txt", "r") as file:
     buttons = file.read().split()
 
-
-# BFS: Find every reachable screen value
+#bfs
 visited = {0}
 queue = deque([0])
 
@@ -104,7 +98,6 @@ while queue:
             queue.append(next_value)
 
 
-# Calculate the sum of all distinct reachable values
 answer = sum(visited)
 
 print("Reachable numbers:", len(visited))
